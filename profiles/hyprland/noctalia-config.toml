@@ -3,6 +3,7 @@ high_contrast = false
 ui_scale = 1.0
 
 [audio]
+colorize_icons = false
 enable_overdrive = false
 enable_sounds = false
 notification_sound = ""
@@ -20,13 +21,13 @@ order = [ "default" ]
     [bar.default]
     auto_hide = false
     background_opacity = 1.0
-    border = "outline"
+    border = "outline_variant"
     border_width = 0.0
     capsule = true
-    capsule_fill = "surface_variant"
+    capsule_fill = "surface_container"
     capsule_opacity = 1.0
     capsule_padding = 6.0
-    capsule_thickness = 0.75
+    capsule_thickness = 0.749999986961484
     center = [ "date" ]
     concave_edge_corners = true
     contact_shadow = false
@@ -62,7 +63,7 @@ order = [ "default" ]
         accordion = false
         accordion_direction = "end"
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g1"
         members = [ "tray", "volume", "input_volume", "battery", "brightness" ]
         opacity = 1.0
@@ -72,7 +73,7 @@ order = [ "default" ]
         accordion = false
         accordion_direction = "end"
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g2"
         members = [ "sysmon", "temp", "ram", "network" ]
         opacity = 1.0
@@ -82,7 +83,7 @@ order = [ "default" ]
         accordion = false
         accordion_direction = "end"
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g3"
         members = [ "session", "notifications", "control-center" ]
         opacity = 1.0
@@ -136,26 +137,30 @@ width = 700
 [desktop_widgets]
 enabled = true
 schema_version = 2
+widget_order = []
 
     [desktop_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
+    [desktop_widgets.widget]
+
 [dock]
 active_monitor_only = false
 active_opacity = 1.0
 active_scale = 1.0
 auto_hide = false
-background_opacity = 0.87999999523162842
-border = "outline"
+background_opacity = 0.8799999952316284
+border = "outline_variant"
 border_width = 0.0
+colorize_icons = false
 concave_edge_corners = true
 cross_axis_padding = 8
 enabled = false
 icon_size = 48
-inactive_opacity = 0.85000002384185791
-inactive_scale = 0.85000002384185791
+inactive_opacity = 0.8500000238418579
+inactive_scale = 0.8500000238418579
 item_spacing = 6
 launcher_custom_image = ""
 launcher_custom_image_colorize = false
@@ -167,7 +172,6 @@ magnification_scale = 1.4500000476837158
 main_axis_padding = 16
 margin_edge = 0
 margin_ends = 0
-monitors = []
 pinned = []
 position = "bottom"
 radius = 16
@@ -229,7 +233,7 @@ pre_action_fade_seconds = 2.0
     [idle.behavior.lock]
     action = "lock"
     command = ""
-    enabled = true
+    enabled = false
     locked_timeout = 0.0
     resume_command = ""
     timeout = 600.0
@@ -237,7 +241,7 @@ pre_action_fade_seconds = 2.0
     [idle.behavior.lock-and-suspend]
     action = "lock_and_suspend"
     command = ""
-    enabled = true
+    enabled = false
     locked_timeout = 0.0
     resume_command = ""
     timeout = 900.0
@@ -245,7 +249,6 @@ pre_action_fade_seconds = 2.0
     [idle.behavior.screen-off]
     action = "screen_off"
     command = ""
-    # disabled: Hyprland crashes on DPMS off while locked; suspend still blanks the screens
     enabled = false
     locked_timeout = 0.0
     resume_command = ""
@@ -305,7 +308,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-2", "lockscreen-login-box@HDMI-A-1
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -333,7 +336,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-2", "lockscreen-login-box@HDMI-A-1
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -355,9 +358,10 @@ temperature_day = 6500
 temperature_night = 4000
 
 [notification]
-background_opacity = 0.97000002861022949
+background_opacity = 0.9700000286102295
 border = true
 collapse_on_dismiss = true
+colorize_icons = false
 enable_daemon = true
 history_retention_hours = 0
 keep_dismissed_in_history = true
@@ -372,7 +376,7 @@ show_actions = true
 show_app_name = true
 
 [osd]
-background_opacity = 0.97000002861022949
+background_opacity = 0.9700000286102295
 border = true
 enabled = true
 monitors = []
@@ -419,7 +423,6 @@ enabled = []
     name = "community"
 
 [shell]
-app_icon_colorize = false
 avatar_path = ""
 button_borders = true
 card_borders = true
@@ -441,8 +444,10 @@ niri_overview_type_to_launch_enabled = false
 offline_mode = false
 password_style = "default"
 polkit_agent = true
+polkit_colorize_icons = false
 popup_borders = true
 popup_shadows = true
+screen_time_colorize_icons = false
 screen_time_enabled = false
 settings_show_advanced = true
 settings_window_translucent = false
@@ -465,6 +470,7 @@ time_format = "{:%H:%M}"
     app_grid = false
     auto_paste = "auto"
     categories = true
+    colorize_icons = false
     compact = false
     fetch_exchange_rates = true
     pinned = []
@@ -585,10 +591,11 @@ time_format = "{:%H:%M}"
         variant = "destructive"
 
     [shell.shadow]
-    alpha = 0.55000001192092896
+    alpha = 0.550000011920929
     direction = "down"
 
     [shell.window_switcher]
+    colorize_icons = false
     mru = false
 
 [storage]
@@ -667,6 +674,18 @@ transition_on_startup = false
     order = "random"
     recursive = true
 
+    [wallpaper.default]
+    path = "/home/frost/media/images/wallpapers/dark-kitty.jpg"
+
+    [wallpaper.last]
+    path = "/home/frost/media/images/wallpapers/dark-kitty.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/frost/media/images/wallpapers/dark-kitty.jpg"
+
+    [wallpaper.monitors.HDMI-A-2]
+    path = "/home/frost/media/images/wallpapers/dark-kitty.jpg"
+
 [weather]
 effects = true
 enabled = true
@@ -674,6 +693,7 @@ refresh_minutes = 30
 unit = "metric"
 
 [widget.active_window]
+colorize_icons = false
 icon_size = 14.0
 max_length = 260.0
 min_length = 80.0
@@ -731,10 +751,17 @@ type = "sysmon"
 interactive = false
 type = "spacer"
 
+[widget.taskbar]
+colorize_icons = false
+
 [widget.temp]
 stat = "cpu_temp"
 type = "sysmon"
 
+[widget.tray]
+colorize_icons = false
+
 [widget.workspaces]
+colorize_icons = false
 style = "regular"
 type = "workspaces"
