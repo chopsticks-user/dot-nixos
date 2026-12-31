@@ -222,11 +222,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795482781,
-        "narHash": "sha256-iiycaqZK7d9l/xeLudZcRmBv+F3qbPgpKDBO7mwqcLo=",
+        "lastModified": 1798751998,
+        "narHash": "sha256-vfNl0Rn1e+MiAkb/DjqNcy278R2Xh1KiaN51kOCjXB4=",
         "owner": "chopsticks-user",
         "repo": "gsm",
-        "rev": "7d2dab2ec1efe3c4e0f3c2aa11fc7ad059510f59",
+        "rev": "177808c8f8b28710590c051c9043e3f1941d9d1b",
         "type": "github"
       },
       "original": {
