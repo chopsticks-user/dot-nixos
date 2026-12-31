@@ -146,7 +146,8 @@
         # core & nix tooling
         home-manager
         nvd
-        nix-alien
+        # until a fix is available
+        # nix-alien
         nixd
         nixfmt
         coreutils
