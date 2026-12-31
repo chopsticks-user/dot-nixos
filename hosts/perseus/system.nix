@@ -89,6 +89,9 @@ in
   ];
   systemd.timers.natpmp-enshrouded = natpmpTimer;
 
+  # Keep the game servers running with the lid closed; on battery it still suspends
+  services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
+
   nixpkgs.config.allowUnfreePackages = [
     "steam"
     "steam-unwrapped"
