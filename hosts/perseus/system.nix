@@ -1,4 +1,9 @@
-{ pkgs, constants, ... }:
+{
+  lib,
+  pkgs,
+  constants,
+  ...
+}:
 let
   seanimePort = 43211;
 
@@ -6,17 +11,38 @@ let
   # the reliable messaging port (TCP); must match `port` in that instance's instance.toml
   satisfactoryPort = 7777;
   satisfactoryReliablePort = satisfactoryPort + 1111;
-  # The router may grant a different public port than requested and natpmpc still exits 0
-  natpmpForward = pkgs.writeShellScript "natpmp-satisfactory" ''
-    forward() {
-      out=$(${pkgs.libnatpmp}/bin/natpmpc -a "$1" "$1" "$2" 3600)
-      echo "$out"
-      grep -q "Mapped public port $1 protocol ''${2^^} to local port $1 " <<<"$out" || exit 1
-    }
-    forward ${toString satisfactoryPort} udp
-    forward ${toString satisfactoryPort} tcp
-    forward ${toString satisfactoryReliablePort} tcp
-  '';
+  # gsm's Enshrouded server; must match `port` in that instance's instance.toml
+  enshroudedPort = 15637;
+
+  # NAT-PMP mappings expire after their lifetime and on router reboot, so a timer renews
+  # them every 5 minutes. Only one host at a time can hold a public port.
+  natpmpService = name: forwards: {
+    description = "Forward the public ${name} ports to this host through NAT-PMP";
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      DynamicUser = true;
+      # natpmpc retries for about two minutes when the router does not answer
+      TimeoutStartSec = "3min";
+      # The router may grant a different public port than requested and natpmpc still exits 0
+      ExecStart = pkgs.writeShellScript "natpmp-${name}" ''
+        forward() {
+          out=$(${pkgs.libnatpmp}/bin/natpmpc -a "$1" "$1" "$2" 3600)
+          echo "$out"
+          grep -q "Mapped public port $1 protocol ''${2^^} to local port $1 " <<<"$out" || exit 1
+        }
+        ${lib.concatMapStringsSep "\n" (f: "forward ${toString f.port} ${f.protocol}") forwards}
+      '';
+    };
+  };
+  natpmpTimer = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "1min";
+      OnUnitActiveSec = "5min";
+    };
+  };
 in
 {
   features = {
@@ -34,30 +60,34 @@ in
     satisfactoryPort
     satisfactoryReliablePort
   ];
-  networking.firewall.allowedUDPPorts = [ satisfactoryPort ];
+  networking.firewall.allowedUDPPorts = [
+    satisfactoryPort
+    enshroudedPort
+  ];
 
-  # NAT-PMP mappings expire after their lifetime and on router reboot, so renew them
-  # every 5 minutes
-  systemd.services.natpmp-satisfactory = {
-    description = "Forward the public Satisfactory ports to this host through NAT-PMP";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      DynamicUser = true;
-      # natpmpc retries for about two minutes when the router does not answer
-      TimeoutStartSec = "3min";
-      ExecStart = natpmpForward;
-    };
-  };
+  systemd.services.natpmp-satisfactory = natpmpService "satisfactory" [
+    {
+      port = satisfactoryPort;
+      protocol = "udp";
+    }
+    {
+      port = satisfactoryPort;
+      protocol = "tcp";
+    }
+    {
+      port = satisfactoryReliablePort;
+      protocol = "tcp";
+    }
+  ];
+  systemd.timers.natpmp-satisfactory = natpmpTimer;
 
-  systemd.timers.natpmp-satisfactory = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnBootSec = "1min";
-      OnUnitActiveSec = "5min";
-    };
-  };
+  systemd.services.natpmp-enshrouded = natpmpService "enshrouded" [
+    {
+      port = enshroudedPort;
+      protocol = "udp";
+    }
+  ];
+  systemd.timers.natpmp-enshrouded = natpmpTimer;
 
   nixpkgs.config.allowUnfreePackages = [
     "steam"
