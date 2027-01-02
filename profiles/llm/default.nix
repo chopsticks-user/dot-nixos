@@ -17,7 +17,6 @@
         bun
         nodejs_latest
         uv
-        llm-pkgs.claude-desktop
       ];
 
     # claude-mem hooks call the bare `claude-mem` launcher it installs here; the

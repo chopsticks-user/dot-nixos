@@ -3,7 +3,7 @@
   ...
 }:
 {
-  imports = [ inputs.nvf.homeManagerModules.default ];
+  imports = [ inputs.nvf.homeModules.default ];
 
   options = { };
 
@@ -16,9 +16,12 @@
           viAlias = true;
           theme = {
             enable = true;
-            name = "catppuccin";
-            transparent = true;
-            style = "mocha";
+            default = "catppuccin";
+            themes.catppuccin = {
+              enable = true;
+              setupOpts.flavour = "mocha";
+            };
+            catppuccin.integrations.telescope.enable = true;
           };
           options = {
             tabstop = 2;
